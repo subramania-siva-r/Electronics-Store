@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
+import { cloudinaryLoader, isCloudinaryUrl } from "@/lib/cloudinary-loader";
 import { getProductById, getProducts } from "@/lib/products";
 
 export const revalidate = 120;
+
+const HERO_BLUR_DATA_URL =
+  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0nMTYnIGhlaWdodD0nMTAnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zyc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdiJyB4MT0nMCcgeDI9JzEnIHkxPScwJyB5Mj0nMSc+PHN0b3Agc3RvcC1jb2xvcj0nI2U1ZTdlYicgb2Zmc2V0PScwJScvPjxzdG9wIHN0b3AtY29sb3I9JyNjYmQ1ZTEnIG9mZnNldD0nMTAwJScvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPScxNicgaGVpZ2h0PScxMCcgZmlsbD0ndXJsKCNiKScvPjwvc3ZnPg==";
 
 type PageProps = {
   params: Promise<{ id: string }>;
@@ -76,6 +81,22 @@ export default async function ProductDetailsPage({ params }: PageProps) {
       <h1 className="text-3xl font-bold">Product Details</h1>
 
       <article className="rounded-lg border border-zinc-300 p-6 dark:border-zinc-700">
+        {product.thumbnail ? (
+          <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-md bg-zinc-100 dark:bg-zinc-900">
+            <Image
+              src={product.thumbnail}
+              alt={product.name}
+              fill
+              priority
+              loader={isCloudinaryUrl(product.thumbnail) ? cloudinaryLoader : undefined}
+              placeholder="blur"
+              blurDataURL={HERO_BLUR_DATA_URL}
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+
         <h2 className="text-2xl font-semibold">{product.name}</h2>
         <p className="mt-2 text-zinc-700 dark:text-zinc-300">{product.description}</p>
         <p className="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Category: {product.category}</p>
