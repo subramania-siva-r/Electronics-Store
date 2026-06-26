@@ -37,6 +37,11 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## API Endpoints (Assignments 1–4)
 
+## Assignment Phase 5
+
+- Verification checklist: [`docs/phase-5-verification-checklist.md`](docs/phase-5-verification-checklist.md)
+- Verification report template: [`docs/phase-5-verification-report-template.md`](docs/phase-5-verification-report-template.md)
+
 Base URL (local): `http://localhost:3000`
 
 ### Product Catalog APIs

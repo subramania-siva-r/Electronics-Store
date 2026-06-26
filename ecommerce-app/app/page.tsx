@@ -22,6 +22,10 @@ export default function Home() {
           <Link href="/login" className="text-blue-600 hover:underline dark:text-blue-400">
             Login
           </Link>
+          <span className="text-zinc-400">•</span>
+          <Link href="/state-demo" className="text-blue-600 hover:underline dark:text-blue-400">
+            State Demo
+          </Link>
         </div>
       </section>
 
