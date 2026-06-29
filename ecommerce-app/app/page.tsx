@@ -26,6 +26,13 @@ export default function Home() {
           <Link href="/state-demo" className="text-blue-600 hover:underline dark:text-blue-400">
             State Demo
           </Link>
+          <span className="text-zinc-400">•</span>
+          <Link
+            href="/language-switcher"
+            className="text-blue-600 hover:underline dark:text-blue-400"
+          >
+            Language Switcher
+          </Link>
         </div>
       </section>
 

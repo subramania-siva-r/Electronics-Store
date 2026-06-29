@@ -1,4 +1,5 @@
 import CartDemo from "@/app/state-demo/cart-demo";
+import TipCalculator from "@/app/state-demo/tip-calculator";
 
 export default function StateDemoPage() {
   return (
@@ -11,6 +12,8 @@ export default function StateDemoPage() {
       </section>
 
       <CartDemo />
+
+      <TipCalculator />
     </main>
   );
 }
