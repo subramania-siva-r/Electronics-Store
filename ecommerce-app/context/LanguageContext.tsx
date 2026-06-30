@@ -49,14 +49,14 @@ function isLanguage(value: string): value is Language {
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>("en");
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored && isLanguage(stored)) {
-      setLanguage(stored);
+  const [language, setLanguage] = useState<Language>(() => {
+    if (typeof window === "undefined") {
+      return "en";
     }
-  }, []);
+
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    return stored && isLanguage(stored) ? stored : "en";
+  });
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, language);

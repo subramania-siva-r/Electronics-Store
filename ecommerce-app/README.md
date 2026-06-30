@@ -42,6 +42,20 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 - Verification checklist: [`docs/phase-5-verification-checklist.md`](docs/phase-5-verification-checklist.md)
 - Verification report template: [`docs/phase-5-verification-report-template.md`](docs/phase-5-verification-report-template.md)
 
+## Assignment: Next.js Search & Pagination
+
+- Route: [`/search-pagination`](http://localhost:3000/search-pagination)
+- Uses App Router `searchParams` as source of truth for state.
+- URL shape: `?query=<keyword>&page=<number>`
+
+Implemented features:
+
+- Product grid with `title`, `category`, and `price`.
+- Search bar that updates results through URL query params.
+- Pagination with **Previous**, **Next**, and clickable page numbers.
+- Reset logic: every new search sets `page=1` automatically.
+- Tailwind CSS styling throughout the page and controls.
+
 Base URL (local): `http://localhost:3000`
 
 ### Product Catalog APIs

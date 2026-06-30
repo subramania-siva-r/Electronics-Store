@@ -15,6 +15,13 @@ export default function Home() {
           interactions.
         </p>
         <div className="mt-4 flex items-center gap-3">
+          <Link
+            href="/search-pagination"
+            className="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-700"
+          >
+            Search & Pagination Assignment
+          </Link>
+          <span className="text-zinc-400">•</span>
           <Link href="/about" className="text-blue-600 hover:underline dark:text-blue-400">
             About
           </Link>
